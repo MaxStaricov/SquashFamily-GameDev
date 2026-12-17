@@ -16,7 +16,6 @@ public class Spawner : MonoBehaviour
 
             if(CockroachController.currentCount < CockroachController.maxCount) {
                 GameObject newCockroach = Instantiate(cockroach, spawner.transform.position, Quaternion.identity);
-                // Debug.Log(CockroachManager.currentCount);
             }
         }
     }
