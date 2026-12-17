@@ -5,6 +5,11 @@ public class DayAndNightController : MonoBehaviour
     [SerializeField] private Light Sun;
     private float currentAmbient = 1.0f;
     private Color baseAmbientColor = new Color(0.5f, 0.5f, 0.5f);
+    private const int NightStartHour = 19;
+    private const int NightEndHour = 23;
+    private const int DayStartHour = 7;
+    private const int DayEndHour = 9;
+
     private void OnEnable()
     {
         TimeManager.onDayChanged += resetDayLight;
@@ -35,19 +40,19 @@ public class DayAndNightController : MonoBehaviour
 
     private void HandleHourChange()
     {
-        if (TimeManager.Hour == 19)
+        if (TimeManager.Hour == NightStartHour)
         {
             TimeManager.onSecondChanged += nightIntensity;
         } 
-        if(TimeManager.Hour == 23)
+        if(TimeManager.Hour == NightEndHour)
         {
             TimeManager.onSecondChanged -= nightIntensity;
         }
-        if (TimeManager.Hour == 7)
+        if (TimeManager.Hour == DayStartHour)
         {
             TimeManager.onSecondChanged += dayIntensity;
         }
-        if (TimeManager.Hour == 9)
+        if (TimeManager.Hour == DayEndHour)
         {
             TimeManager.onSecondChanged -= dayIntensity;
         }
