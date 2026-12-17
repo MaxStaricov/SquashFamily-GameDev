@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NewMonoBehaviourScript : MonoBehaviour, Interactable
+public class ShopInteractableMenu : MonoBehaviour, Interactable
 {
 
     [SerializeField] private GameObject list;
