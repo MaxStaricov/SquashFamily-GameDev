@@ -19,9 +19,8 @@
 *.unityproj
 *.DS_Store
 
-# Файлы пакетов и зависимостей (если используется Package Manager)
-Packages/manifest.json
-Packages/packages-lock.json
+# Packages/manifest.json и Packages/packages-lock.json должны быть в репозитории:
+# без манифеста проект не восстанавливает зависимости при клоне/пулле.
 
 # Если вы используете Addressables или другие системы, создающие локальные кэши
 AddressablesAssetsData/AssetGroups/Schemas/*.bin
@@ -65,7 +64,8 @@ $RECYCLE.BIN/
 .Trash-*
 
 # === NuGet (если используется)
-packages/
+# ВАЖНО: не игнорируем `packages/` — на macOS (core.ignorecase) это ALSO
+# игнорирует Unity-папку `Packages/`, из-за чего манифест не попадал в git.
 *.nupkg
 .nuget/
 
