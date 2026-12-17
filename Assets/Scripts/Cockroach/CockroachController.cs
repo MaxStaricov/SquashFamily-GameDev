@@ -23,7 +23,7 @@
 
 using UnityEngine;
 
-public static class CockroachManager
+public static class CockroachController
 {
     public static int maxCount { get; private set; } = 120;
     public static int currentCount { get; private set; } = 0;

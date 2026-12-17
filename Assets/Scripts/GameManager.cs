@@ -189,7 +189,7 @@ public class GameManager : MonoBehaviour
         TimeManager.ResetTime();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         // RestartManager.Instance.firstPlay = false;
-        CockroachManager.Reset();
+        CockroachController.Reset();
     }
 
     public void Lose(string text = "")

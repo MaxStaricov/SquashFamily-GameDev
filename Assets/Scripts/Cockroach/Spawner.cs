@@ -14,7 +14,7 @@ public class Spawner : MonoBehaviour
         while(true) {
             yield return new WaitForSeconds(spawnInterval);
 
-            if(CockroachManager.currentCount < CockroachManager.maxCount) {
+            if(CockroachController.currentCount < CockroachController.maxCount) {
                 GameObject newCockroach = Instantiate(cockroach, spawner.transform.position, Quaternion.identity);
                 // Debug.Log(CockroachManager.currentCount);
             }
