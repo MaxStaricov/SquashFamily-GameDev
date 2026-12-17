@@ -89,6 +89,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Button restartButton;
     [SerializeField] private GameObject loseScreen;
     [SerializeField] private TextMeshProUGUI loseText;
+    [SerializeField] private string LoseMessage = "*У нас не хватило бюджета на меню проигрыша";
+    [SerializeField] private string WinMessage = "*У нас не хватило бюджета на меню проигрыша";
 
     private float currentAlpha = 1f;
     private Color startColor;
@@ -192,25 +194,24 @@ public class GameManager : MonoBehaviour
         CockroachController.Reset();
     }
 
-    public void Lose(string text = "")
-    {
+    private void ShowEndGameScreen(string text, string message) {
         Cursor.lockState = CursorLockMode.None;
-        foreach (var go in gameObjects)
-        {
+
+        foreach (var go in gameObjects) {
             go.SetActive(false);
         }
+
         loseScreen.SetActive(true);
-        loseText.text = text += "\n\n\n *У нас не хватило бюджета на меню проирыша";
+        loseText.text = text + message;
+    }
+
+    public void Lose(string text = "")
+    {
+        ShowEndGameScreen(text, $"\n\n\n{LoseMessage}");
     }
 
     public void Win(string text = "")
     {
-        Cursor.lockState = CursorLockMode.None;
-        foreach (var go in gameObjects)
-        {
-            go.SetActive(false);
-        }
-        loseScreen.SetActive(true);
-        loseText.text = text += "\n\n\n *У нас не хватило бюджета на меню победы";
+        ShowEndGameScreen(text, $"\n\n\n{WinMessage}");
     }
 }
