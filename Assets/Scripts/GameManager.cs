@@ -174,7 +174,7 @@ public class GameManager : MonoBehaviour
 
     IEnumerator Delay()
     {
-        yield return new WaitForSeconds(10f);
+            yield return new WaitForSeconds(fadeDuration);
         startCamera.SetActive(false);
         foreach (var go in gameObjects)
         {
