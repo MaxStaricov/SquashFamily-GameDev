@@ -7,13 +7,13 @@ using TMPro;
 public class ShopStatusPanelController : MonoBehaviour
 {
     [Tooltip("������ �� GameObject ����� ������ ������� (��������, Canvas Group ��� Image ��������).")]
-    public GameObject statusPanelGameObject;
+    private GameObject statusPanelGameObject;
 
     [Tooltip("������ �� ��������� Text (��� TextMeshProUGUI) ������ ����� ������ ��� ����������� ���������.")]
     public TMPro.TextMeshProUGUI statusText; 
 
     [Tooltip("������������ (� ��������), �� ������� ������ ����� ������.")]
-    public float displayDuration = 3f; 
+    private float displayDuration = 3f; 
 
     private void Awake()
     {
