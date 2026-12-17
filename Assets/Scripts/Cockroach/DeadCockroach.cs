@@ -9,7 +9,7 @@ public class DeadCockroach : MonoBehaviour
 
 
 
-    public void SpawnDeadedPrefab(Vector3 position) {
+    public void Spawn(Vector3 position) {
         GameObject prefab = Instantiate(deadedPrefab, position, Quaternion.identity);
 
         Destroy(prefab, prefabLifeTime);

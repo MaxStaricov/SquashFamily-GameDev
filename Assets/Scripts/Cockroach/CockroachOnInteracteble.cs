@@ -21,7 +21,7 @@ public class CockroachOnInteracteble : MonoBehaviour, Interactable
 
         cockroachNavigation.BreakCoroutine();
 
-        deadedCockroachPrefab.SpawnDeadedPrefab(cockroachNavigation.agent.transform.position);
+        deadedCockroachPrefab.Spawn(cockroachNavigation.agent.transform.position);
         Destroy(cockroachNavigation.gameObject);
     }
 }
