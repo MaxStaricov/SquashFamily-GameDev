@@ -3,13 +3,13 @@ using UnityEngine;
 public class CockroachOnInteracteble : MonoBehaviour, Interactable
 {
     private CockroachNavigation cockroachNavigation;
-    private DeadedCockroach deadedCockroachPrefab;
+    private DeadCockroach deadedCockroachPrefab;
     private float coastKill = 1f;
     private void Awake() {
         CockroachController.Increase(1);
 
         cockroachNavigation = GetComponentInParent<CockroachNavigation>();
-        deadedCockroachPrefab = GetComponentInParent<DeadedCockroach>();
+        deadedCockroachPrefab = GetComponentInParent<DeadCockroach>();
 
         return;
     }
