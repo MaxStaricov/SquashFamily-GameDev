@@ -18,6 +18,8 @@ public class WorkManager : MonoBehaviour
     public Image fillImage;
     [SerializeField] private Button acceptButton;
     [SerializeField] private Button cancelButton;
+    [SerializeField] private int RewardAmount = 15;
+    [SerializeField] private int PenaltyAmount = -15;
 
     public Color startColor = Color.green;
     public Color endColor = Color.red;
@@ -90,7 +92,7 @@ public class WorkManager : MonoBehaviour
             }
             yield return null;
         }
-        MoneyManager.decreasBalance(15);
+        MoneyManager.decreasBalance(RewardAmount);
         // SatietyBar.Instance.UpdateValue(-15);
         newExample(); 
     }
@@ -99,15 +101,15 @@ public class WorkManager : MonoBehaviour
         string userAnswer = solution.text.Trim((char)8203);
         if(userAnswer == Convert.ToString(problem.answer))
         {
-            MoneyManager.increaseBalance(15);
+            MoneyManager.increaseBalance(RewardAmount);
             // SatietyBar.Instance.UpdateValue(-15);
-            StaminaBar.Instance.UpdateValue(-15);
+            StaminaBar.Instance.UpdateValue(PenaltyAmount);
         }
         else
         {
-            MoneyManager.decreasBalance(15);
+            MoneyManager.decreasBalance(RewardAmount);
             // SatietyBar.Instance.UpdateValue(-15);
-            StaminaBar.Instance.UpdateValue(-15);
+            StaminaBar.Instance.UpdateValue(PenaltyAmount);
         }
         newExample();
     }
