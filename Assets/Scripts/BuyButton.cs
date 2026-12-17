@@ -8,7 +8,7 @@ public class BuyButton : MonoBehaviour
     public FoodList typeOfFood;
     private Button buyButton;
     public int price;
-    public StatusPanelController statusPanelController;
+    public ShopStatusPanelController statusPanelController;
 
     void Start()
     {
