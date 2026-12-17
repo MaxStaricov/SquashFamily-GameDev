@@ -51,11 +51,6 @@ public class ProgressBar : MonoBehaviour
         return StatusBar.Present.value == StatusBar.Present.maxValue;
     }
 
-    public bool CheckUpdate(float delta) {
-        if(stamina.StatusBar.Present.value + delta < stamina.StatusBar.Present.minValue) return false;
-        
-        return true;
-    }
 
     public void UpdateValue(float delta) {
         if(coroutine != null) {
