@@ -65,8 +65,6 @@ public class CockroachNavigation : MonoBehaviour
         scared = true;
 
         agent.speed = scaredSpeed;
-        // Debug.Log("Scared!");
-
         yield break;
     }
 
@@ -85,8 +83,6 @@ public class CockroachNavigation : MonoBehaviour
         if(scared) yield break;
 
         agent.speed = calmedSpeed;
-        // Debug.Log("Calm");
-
         yield break;
     }
 
@@ -95,15 +91,4 @@ public class CockroachNavigation : MonoBehaviour
 
         StartCoroutine(CalmDown());
     }
-
-
-
-
-    // private void OnDrawGizmos() {
-    //     Gizmos.color = Color.yellow;
-    //     Gizmos.DrawWireSphere(transform.position, searchRadius);
-
-    //     Gizmos.color = Color.red;
-    //     Gizmos.DrawWireSphere(GetComponent<Collider>().transform.position, 2.3f);
-    // }
 }
