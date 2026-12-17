@@ -3,9 +3,9 @@ using UnityEngine;
 public class FridgeDoorController : MonoBehaviour,Interactable
 {
 
-    public Animator animator;
+    [SerializeField] private Animator animator;
     private bool isOpen = false;
-    public Light fridgeLight;
+    [SerializeField] private Light fridgeLight;
 
     public void OnInteract()
     {
