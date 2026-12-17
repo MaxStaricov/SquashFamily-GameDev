@@ -44,14 +44,6 @@ public class Stress : MonoBehaviour
         return;
     }
 
-    public bool CheckUpdate(int delta) {
-        int result = countPoints + delta;
-        
-        if((result < 0) || (result > 10) || (result == countPoints)) return false;
-        
-        return true;
-    }
-
     public void UpdateValue(int delta) {
         int result = countPoints + delta;
         if((result < 0) || (result > 10) || (result == countPoints)) return;
