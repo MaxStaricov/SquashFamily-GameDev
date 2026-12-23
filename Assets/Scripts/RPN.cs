@@ -3,9 +3,16 @@ using System.Collections.Generic;
 using System.Text;
 using System.Linq;
 using UnityEngine;
+using Unity.VisualScripting;
 
 public static class RPN
 {
+    private const string Operators = "+-*%/";
+    private static readonly Dictionary<string, int> Priority = new Dictionary<string, int> {
+        { "%", 2 }, { "/", 2 }, { "*", 2 },
+        { "+", 1 }, { "-", 1 }, { "(", 0 }
+    };
+
     public static List<string> GetElementsFromString(string input)
     {
         string trimmedInput = input.Trim();
@@ -67,34 +74,60 @@ public static class RPN
         return elements;
     }
 
+    private static bool IsOperator(string element)
+    {
+        return Operators.Contains(element);
+    }
+
+    private static bool IsNumber(string element)
+    {
+        return int.TryParse(element, out _);
+    }
+
+    private static void PopOperatorsByPriority(string currentOperator, Stack<string> stack, List<string> postfix)
+    {
+        while (stack.Count > 0 && stack.Peek() != "(" &&
+            Priority[currentOperator] <= Priority[stack.Peek()])
+        {
+            postfix.Add(stack.Pop());
+        }
+        stack.Push(currentOperator);
+    }
+
+    private static bool HandleClosingParenthesis(Stack<string> stack, List<string> postfix)
+    {
+        while (stack.Count > 0)
+        {
+            string top = stack.Pop();
+            if (top == "(")
+                return true;
+            postfix.Add(top);
+        }
+        return false;
+    }
+
+    private static bool DrainRemainingOperators(Stack<string> stack, List<string> postfix)
+    {
+        while (stack.Count > 0)
+        {
+            string op = stack.Pop();
+            if (op == "(")
+                return false;
+            postfix.Add(op);
+        }
+        return true;
+    }
 
     public static List<string> TransferArithmeticPrefixToPostfix(List<string> elements)
     {
         var postfix = new List<string>();
         var stack = new Stack<string>();
 
-        var priority = new Dictionary<string, int>()
-    {
-        { "%", 2 },
-        { "/", 2 },
-        { "*", 2 },
-        { "+", 1 },
-        { "-", 1 },
-        { "(", 0 }
-    };
-
-        string operators = "+-*%/";
-
         foreach (var element in elements)
         {
-            if (operators.Contains(element))
+            if (IsOperator(element))
             {
-                while (stack.Count > 0 && stack.Peek() != "(" &&
-                       priority[element] <= priority[stack.Peek()])
-                {
-                    postfix.Add(stack.Pop());
-                }
-                stack.Push(element);
+                PopOperatorsByPriority(element, stack, postfix);
             }
             else if (element == "(")
             {
@@ -102,45 +135,25 @@ public static class RPN
             }
             else if (element == ")")
             {
-                bool foundLeftParenthesis = false;
-
-                while (stack.Count > 0)
-                {
-                    string top = stack.Pop();
-                    if (top == "(")
-                    {
-                        foundLeftParenthesis = true;
-                        break;
-                    }
-                    postfix.Add(top);
-                }
-
-                if (!foundLeftParenthesis)
+                if (!HandleClosingParenthesis(stack, postfix))
                     return new List<string>();
+            }
+            else if (IsNumber(element))
+            {
+                postfix.Add(element);
             }
             else
             {
-                if (int.TryParse(element, out _))
-                {
-                    postfix.Add(element);
-                }
-                else
-                {
-                    return new List<string>();
-                }
+                return new List<string>();
             }
         }
 
-        while (stack.Count > 0)
-        {
-            string op = stack.Pop();
-            if (op == "(")
-                return new List<string>();
-            postfix.Add(op);
-        }
+        if (!DrainRemainingOperators(stack, postfix))
+            return new List<string>();
 
         return postfix;
     }
+
     public static int CalculationPostfix(List<string> postfix)
     {
         Stack<int> stack = new Stack<int>();
