@@ -32,7 +32,7 @@ public class ProgressBar : MonoBehaviour
     // <---------- Coroutine ---------->
 
     private IEnumerator RunCoroutineUpdateFix(BarParams valueChangeParams) {
-        yield return BarUtilities.CoroutineUpdateFix(progress, valueChangeParams);
+        yield return progress.CoroutineUpdateFix(valueChangeParams);
         coroutine = null;
         
         if(CheckFull()) {

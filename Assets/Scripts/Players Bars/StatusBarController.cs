@@ -13,7 +13,7 @@ public abstract class StatusBarController : MonoBehaviour
 
     protected IEnumerator RunCoroutineUpdateFix(BarParams valueChangeParams)
     {
-        yield return BarUtilities.CoroutineUpdateFix(TargetStatusBar, valueChangeParams);
+        yield return TargetStatusBar.CoroutineUpdateFix(valueChangeParams);
 
         coroutine = null;
     }
