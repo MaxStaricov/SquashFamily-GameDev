@@ -4,10 +4,11 @@ using UnityEngine;
 public class MoneyManager : MonoBehaviour
 {
     public static Action onMoneyChanged;
+    private int initBalance = 20;
 
     private void Awake()
     {
-        money = 20;
+        money = initBalance;
     }
 
     private static int money;

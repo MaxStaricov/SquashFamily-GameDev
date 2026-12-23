@@ -46,40 +46,11 @@ public class ProgressBar : MonoBehaviour
     //     UpdateValue(stamina.StatusBar.Present.value, st)
     // }
 
-    public bool CheckEmpty() {
-        return StatusBar.Present.value == StatusBar.Present.minValue;
-    }
 
     public bool CheckFull() {
         return StatusBar.Present.value == StatusBar.Present.maxValue;
     }
 
-    public bool CheckUpdate(float delta) {
-        if(stamina.StatusBar.Present.value + delta < stamina.StatusBar.Present.minValue) return false;
-        
-        return true;
-    }
-
-    public void UpdateValue(float delta, float speed) {
-        if(coroutine != null) {
-            float signDelta = Mathf.Sign(delta);
-            float signAnimation = Mathf.Sign(stamina.StatusBar.Future.value - stamina.StatusBar.Present.value);
-
-            if(signDelta == signAnimation) stamina.StatusBar.Future.value += delta;
-            else if(signDelta < 0 && signAnimation > 0) stamina.UpdateValue(delta);
-            else if(signDelta > 0 && signAnimation < 0) {
-                BreakCoroutine();
-                coroutine = StartCoroutine(RunCoroutineUpdateFix(delta, speed));
-            }
-
-            return;
-        }
-
-        BreakCoroutine();
-        coroutine = StartCoroutine(RunCoroutineUpdateFix(delta, speed));
-
-        return;
-    }
 
     public void UpdateValue(float delta) {
         if(coroutine != null) {

@@ -1,29 +1,6 @@
-// using UnityEngine;
-
-// public static class CockroachManager
-// {
-//     public static int maxCount{get; private set;} = 100;
-//     public static int currentCount{get; private set;} = 0;
-
-//     // public static CockroachManager Instance{get; private set;}
-
-//     public static void Decrease(int count) {
-//         currentCount -= Mathf.Abs(count);
-
-//         if(currentCount / 9 < currentCount) Stress.Instance.UpdateValue(-1);
-//     }
-
-//     public static void Increase(int count) {
-//         currentCount += Mathf.Abs(count);
-        
-//         if(currentCount / 9 > currentCount) Stress.Instance.UpdateValue(1);
-//     }
-// }
-
-
 using UnityEngine;
 
-public static class CockroachManager
+public static class CockroachController
 {
     public static int maxCount { get; private set; } = 120;
     public static int currentCount { get; private set; } = 0;

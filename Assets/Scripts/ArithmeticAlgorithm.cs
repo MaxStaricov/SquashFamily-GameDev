@@ -14,15 +14,15 @@ public class ArithmeticAlgorithm : MonoBehaviour
         public int max;
     }
 
-    [Header("Диапазоны чисел")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ")]
     public static ProblemRange numberRange = new ProblemRange { min = 1, max = 10 };
 
-    [Header("Максимальное количество операций в примере")]
-    [Range(1, 5)] public static int maxOperations = 3;
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
+    [Range(1, 5)] private static int maxOperations = 3;
 
-    [Header("Вероятность операций")]
-    [Range(0f, 1f)] public static float chanceAddition = 0.4f;
-    [Range(0f, 1f)] public static float chanceSubtraction = 0.4f;
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
+    [Range(0f, 1f)] private static float chanceAddition = 0.4f;
+    [Range(0f, 1f)] private static float chanceSubtraction = 0.4f;
     [Range(0f, 1f)] public static float chanceMultiplication = 0.2f;
 
     public static (string problem, int answer) GenerateProblem()
@@ -65,8 +65,8 @@ public class ArithmeticAlgorithm : MonoBehaviour
     {
 
         var result = GenerateProblem();
-        Debug.Log($"Пример: {result.problem}");
-        Debug.Log($"Правильный ответ: {result.answer}");
+        Debug.Log($"пїЅпїЅпїЅпїЅпїЅпїЅ: {result.problem}");
+        Debug.Log($"пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ: {result.answer}");
     }
 
 

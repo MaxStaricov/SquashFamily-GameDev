@@ -5,10 +5,10 @@ using UnityEngine.UI;
 public class BuyButton : MonoBehaviour
 {
 
-    public FoodList typeOfFood;
+    private FoodList typeOfFood;
     private Button buyButton;
-    public int price;
-    public StatusPanelController statusPanelController;
+    private int price;
+    public ShopStatusPanelController statusPanelController;
 
     void Start()
     {

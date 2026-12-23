@@ -9,8 +9,8 @@ public class TimeManager : MonoBehaviour
     public static Action onHourChanged;
 
 
-    public static int Second;
-    public static int Day;
+    private static int Second;
+    private static int Day;
     public static int Minute;
     public static int Hour;
     private float secondToRealSecond = 1f;

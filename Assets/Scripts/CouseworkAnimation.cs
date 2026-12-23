@@ -16,7 +16,6 @@ public class CouseworkAnimation : MonoBehaviour
     {
         if(!StaminaBar.Instance.CheckEmpty() && !SatietyBar.Instance.CheckEmpty())
         {
-            // ProgressBar.Instance.UpdateValue(StaminaBar.Instance.StatusBar.Present.value);
             StartCoroutine(ShowTextLoop());
         }
     }

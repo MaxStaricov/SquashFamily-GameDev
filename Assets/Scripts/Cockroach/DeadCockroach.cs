@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class DeadedCockroach : MonoBehaviour
+public class DeadCockroach : MonoBehaviour
 {
     [SerializeField] private GameObject deadedPrefab;
     private float prefabLifeTime = 10f;
@@ -9,7 +9,7 @@ public class DeadedCockroach : MonoBehaviour
 
 
 
-    public void SpawnDeadedPrefab(Vector3 position) {
+    public void Spawn(Vector3 position) {
         GameObject prefab = Instantiate(deadedPrefab, position, Quaternion.identity);
 
         Destroy(prefab, prefabLifeTime);

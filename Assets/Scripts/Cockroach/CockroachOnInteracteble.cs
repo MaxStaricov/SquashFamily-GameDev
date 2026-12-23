@@ -3,13 +3,13 @@ using UnityEngine;
 public class CockroachOnInteracteble : MonoBehaviour, Interactable
 {
     private CockroachNavigation cockroachNavigation;
-    private DeadedCockroach deadedCockroachPrefab;
+    private DeadCockroach deadedCockroachPrefab;
     private float coastKill = 1f;
     private void Awake() {
-        CockroachManager.Increase(1);
+        CockroachController.Increase(1);
 
         cockroachNavigation = GetComponentInParent<CockroachNavigation>();
-        deadedCockroachPrefab = GetComponentInParent<DeadedCockroach>();
+        deadedCockroachPrefab = GetComponentInParent<DeadCockroach>();
 
         return;
     }
@@ -17,11 +17,11 @@ public class CockroachOnInteracteble : MonoBehaviour, Interactable
         if(!StaminaBar.Instance.CheckUpdate(-coastKill)) return;
         
         StaminaBar.Instance.UpdateValue(-coastKill);
-        CockroachManager.Decrease(1);
+        CockroachController.Decrease(1);
 
         cockroachNavigation.BreakCoroutine();
 
-        deadedCockroachPrefab.SpawnDeadedPrefab(cockroachNavigation.agent.transform.position);
+        deadedCockroachPrefab.Spawn(cockroachNavigation.agent.transform.position);
         Destroy(cockroachNavigation.gameObject);
     }
 }
