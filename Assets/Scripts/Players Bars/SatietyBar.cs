@@ -47,7 +47,7 @@ public class SatietyBar : StatusBarController
         {
             BreakCoroutine();
             coroutine = StartCoroutine(
-                RunCoroutineUpdateFix(-decreaseAmount, 0.1f)
+                RunCoroutineUpdateFix(new BarParams(-decreaseAmount, 0.1f))
             );
             timer = 0;
         }

@@ -51,7 +51,7 @@ public class StaminaBar : StatusBarController
             float delta = satiety.StatusBar.Present.value - stamina.Present.value;
 
             coroutine = StartCoroutine(
-                RunCoroutineUpdateFix(delta, speedIncrease)
+                RunCoroutineUpdateFix(new BarParams(delta, speedIncrease))
             );
         }
 
@@ -70,6 +70,6 @@ public class StaminaBar : StatusBarController
         stamina.SetThresholds(0, 100);
         stamina.SetValue(0);
 
-        UpdateValue(stamina.Present.maxValue, SatietyBar.Instance.speedIncrease);
+        UpdateValue(new BarParams(stamina.Present.maxValue, SatietyBar.Instance.speedIncrease));
     }
 }

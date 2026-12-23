@@ -31,8 +31,8 @@ public class ProgressBar : MonoBehaviour
 
     // <---------- Coroutine ---------->
 
-    private IEnumerator RunCoroutineUpdateFix(float delta, float speed) {
-        yield return BarUtilities.CoroutineUpdateFix(progress, delta, speed);
+    private IEnumerator RunCoroutineUpdateFix(BarParams valueChangeParams) {
+        yield return BarUtilities.CoroutineUpdateFix(progress, valueChangeParams);
         coroutine = null;
         
         if(CheckFull()) {
@@ -61,14 +61,14 @@ public class ProgressBar : MonoBehaviour
             else if(signDelta < 0 && signAnimation > 0) stamina.UpdateValue(delta);
             else if(signDelta > 0 && signAnimation < 0) {
                 BreakCoroutine();
-                coroutine = StartCoroutine(RunCoroutineUpdateFix(delta, speedIncrease));
+                coroutine = StartCoroutine(RunCoroutineUpdateFix(new BarParams(delta, speedIncrease)));
             }
 
             return;
         }
 
         BreakCoroutine();
-        coroutine = StartCoroutine(RunCoroutineUpdateFix(delta, speedIncrease));
+        coroutine = StartCoroutine(RunCoroutineUpdateFix(new BarParams(delta, speedIncrease)));
 
         return;
     }

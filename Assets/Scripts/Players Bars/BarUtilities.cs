@@ -21,7 +21,9 @@ public class BarUtilities: MonoBehaviour {
     //     }
     // }
 
-    public static IEnumerator CoroutineUpdateFix(StatusBar bar, float delta, float speed) {
+    public static IEnumerator CoroutineUpdateFix(StatusBar bar, BarParams valueChangeParams) {
+        float speed = valueChangeParams.speed;
+        float delta = valueChangeParams.delta;
         if (bar == null || speed <= 0 || delta == 0) yield break;
 
         float future = Mathf.Clamp(bar.Future.value + delta, bar.Future.minValue, bar.Future.maxValue);
