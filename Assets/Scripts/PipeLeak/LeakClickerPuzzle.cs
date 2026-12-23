@@ -5,22 +5,22 @@ using TMPro;
 
 public class LeakClickerPuzzle : MonoBehaviour
 {
-    [SerializeField] private GameObject leakButtonPrefab; // Префаб кнопки
-    [SerializeField] private Transform leakContainer;     // Контейнер для кнопок
+    [SerializeField] private GameObject leakButtonPrefab; // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+    [SerializeField] private Transform leakContainer;     // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
     [SerializeField] private PipeLeakEvent pipeLeakEvent;
 
-    [SerializeField] private int totalLeaks = 5; // Сколько всего протечек
+    [SerializeField] private int totalLeaks = 5; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 
-    [SerializeField] private float minDistanceBetweenLeaks = 60f; // Минимальное расстояние между кнопками
-    [SerializeField] private TextMeshProUGUI timerText; // Текст для отображения времени (назначь в инспекторе)
+    [SerializeField] private float minDistanceBetweenLeaks = 60f; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+    [SerializeField] private TextMeshProUGUI timerText; // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
 
     private List<Button> activeLeaks = new List<Button>();
     private int leaksClosed = 0;
 
-    private float timeLeft = 10f; // Начальное время
+    private float timeLeft = 10f; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
     private bool isTimerRunning = true;
 
-    // Область труб
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
     private Rect pipeArea = new Rect(-400, -200, 800, 400); // xMin, yMin, width, height
 
     void OnEnable()
@@ -34,7 +34,7 @@ public class LeakClickerPuzzle : MonoBehaviour
     {
         if (isTimerRunning && timeLeft > 0)
         {
-            timeLeft -= Time.unscaledDeltaTime; // Работает даже если Time.timeScale = 0
+            timeLeft -= Time.unscaledDeltaTime; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ Time.timeScale = 0
             UpdateTimerUI();
 
             if (timeLeft <= 0)
@@ -48,39 +48,53 @@ public class LeakClickerPuzzle : MonoBehaviour
     {
         if (timerText != null)
         {
-            timerText.text = Mathf.Ceil(timeLeft).ToString() + " с";
+            timerText.text = Mathf.Ceil(timeLeft).ToString() + " пїЅ";
         }
+    }
+
+    private bool TryGetValidLeakPosition(out Vector2 position)
+    {
+        position = Vector2.zero;
+        int attempts = 0;
+
+        while (attempts < 100)
+        {
+            position = GetRandomPositionInPipeArea();
+            
+            if (!IsTooClose(position))
+            {
+                return true;
+            }
+            
+            attempts++;
+        }
+
+        return false;
+    }
+
+    private void CreateAndSetupLeakButton(Vector2 position)
+    {
+        GameObject buttonGO = Instantiate(leakButtonPrefab, leakContainer);
+        
+        RectTransform rect = buttonGO.GetComponent<RectTransform>();
+        rect.anchoredPosition = position;
+
+        Button button = buttonGO.GetComponent<Button>();
+        activeLeaks.Add(button);
+        button.onClick.AddListener(() => CloseLeak(button));
     }
 
     void GenerateRandomLeaks()
     {
-        RectTransform containerRect = leakContainer.GetComponent<RectTransform>();
-
         for (int i = 0; i < totalLeaks; i++)
         {
-            Vector2 randomPosition = GetRandomPositionInPipeArea();
-
-            // Проверяем, чтобы новая позиция была достаточно далеко от других
-            int attempts = 0;
-            while (IsTooClose(randomPosition) && attempts < 100)
+            if (!TryGetValidLeakPosition(out Vector2 randomPosition))
             {
-                randomPosition = GetRandomPositionInPipeArea();
-                attempts++;
-            }
-
-            if (attempts >= 100)
-            {
-                Debug.LogWarning("Не могу найти подходящее место для протечки");
+                Debug.LogWarning("пїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ");
                 continue;
             }
 
-            GameObject buttonGO = Instantiate(leakButtonPrefab, leakContainer);
-            RectTransform rect = buttonGO.GetComponent<RectTransform>();
-            rect.anchoredPosition = randomPosition;
-
-            Button button = buttonGO.GetComponent<Button>();
-            activeLeaks.Add(button);
-            button.onClick.AddListener(() => CloseLeak(button));
+            CreateAndSetupLeakButton(randomPosition);
         }
 
         leaksClosed = 0;
@@ -111,16 +125,16 @@ public class LeakClickerPuzzle : MonoBehaviour
         clickedLeak.interactable = false;
         leaksClosed++;
 
-        timeLeft += 0.5f; // Добавляем время за каждую закрытую пробоину
+        timeLeft += 0.5f; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         UpdateTimerUI();
 
         if (leaksClosed >= totalLeaks)
         {
-            Debug.Log("Головоломка пройдена!");
+            Debug.Log("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!");
             isTimerRunning = false;
             pipeLeakEvent.FinishPuzzle(0);
 
-            // Удаляем все кнопки после завершения
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             foreach (Transform child in leakContainer)
             {
                 Destroy(child.gameObject);
@@ -132,14 +146,14 @@ public class LeakClickerPuzzle : MonoBehaviour
 
     void OnTimeUp()
     {
-        Debug.Log("Время вышло!");
+        Debug.Log("пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ!");
 
         isTimerRunning = false;
 
-        // Можно добавить реакцию на проигрыш
-        // Например: показать экран поражения или повторить попытку
+        // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 
-        pipeLeakEvent.FinishPuzzle(-1); // Или сделать отдельный метод GameOver()
+        pipeLeakEvent.FinishPuzzle(-1); // пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ GameOver()
 
         foreach (Transform child in leakContainer)
         {
