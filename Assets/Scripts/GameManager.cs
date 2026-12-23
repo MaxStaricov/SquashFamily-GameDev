@@ -142,36 +142,48 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void StartGame()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        isRunning = true;
+        startText.SetActive(false);
+        StartCoroutine(Delay());
+    }
+    private void HandleNotRunningState()
+    {
+        if (Input.GetKeyUp(KeyCode.E))
+        {
+            StartGame();
+        }
+    }
+
+    private void DecreaseAlpha()
+    {
+        currentAlpha -= Time.deltaTime / fadeDuration;
+
+        if (currentAlpha <= 0f)
+        {
+            currentAlpha = 0f;
+        }
+    }
+
+    private void UpdateStartScreenColor()
+    {
+        startScreen.color = new Color(startColor.r, startColor.g, startColor.b, currentAlpha);
+    }
+
+    private void HandleRunningState()
+    {
+        DecreaseAlpha();
+        UpdateStartScreenColor();
+    }
+
     void Update()
     {
-        if (RestartManager.Instance.firstPlay)
-        {
-            if (!isRunning)
-            {
-                if (Input.GetKeyUp(KeyCode.E))
-                {
-                    Cursor.lockState = CursorLockMode.Locked;
-                    isRunning = true;
-                    startText.SetActive(false);
-                    StartCoroutine(Delay());
-                }
-            }
-            else
-            {
-                currentAlpha -= Time.deltaTime / fadeDuration;
+        if (!RestartManager.Instance.firstPlay) return;
 
-                if (currentAlpha <= 0f)
-                {
-                    currentAlpha = 0f;
-
-                }
-
-                startScreen.color = new Color(startColor.r, startColor.g, startColor.b, currentAlpha);
-            }
-        }
-        {
-
-        }
+        if (!isRunning) HandleNotRunningState();
+        else HandleRunningState();
     }
 
     IEnumerator Delay()
