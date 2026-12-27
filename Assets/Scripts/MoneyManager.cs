@@ -29,15 +29,15 @@ public class MoneyManager : MonoBehaviour
         onMoneyChanged?.Invoke();
     }
 
-    public static string provideTransaction(int price, FoodList typeOfFood)
+    public static string provideTransaction(ProductDescription product)
     {
 
-        if(money >= price)
+        if(money >= product.price)
         {
-            bool doesFridgeHasPlace = FridgeManager.setFoodInFridge(typeOfFood);
+            bool doesFridgeHasPlace = FridgeManager.setFoodInFridge(product.typeOfFood);
             if (doesFridgeHasPlace)
             {
-                money -= price;
+                money -= product.price;
                 onMoneyChanged?.Invoke();
                 return "������, ��������";
             }

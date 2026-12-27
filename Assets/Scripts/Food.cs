@@ -18,7 +18,7 @@ public class Food : MonoBehaviour, Interactable
                 SatietyBar.Instance.UpdateValue(5);
                 break;
             case FoodList.beer:
-                StaminaBar.Instance.UpdateValue(45, 5);
+                StaminaBar.Instance.UpdateValue(new BarParams(45, 5));
                 SatietyBar.Instance.UpdateValue(-10);
                 break;
         }

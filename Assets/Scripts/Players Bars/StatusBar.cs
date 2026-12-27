@@ -38,4 +38,44 @@ public class StatusBar : MonoBehaviour
         return Present.maxValue - Present.minValue;
     }
 
+    public IEnumerator CoroutineUpdateFix(BarParams valueChangeParams)
+    {
+        float speed = valueChangeParams.speed;
+        float delta = valueChangeParams.delta;
+        if (speed <= 0 || delta == 0) yield break;
+
+        float future = Mathf.Clamp(Future.value + delta, Future.minValue, Future.maxValue);
+        Future.value = future;
+
+        float volume = Mathf.Abs(future - Present.value);
+
+        if (volume <= Mathf.Epsilon) yield break;
+
+        // Скорость роста (ед/сек)
+        float speedFill = Capacity() / speed;
+
+        float elapsed = 0f;
+        while (volume > Mathf.Epsilon)
+        {
+            if (!Mathf.Approximately(Future.value, future))
+            {
+                speedFill = Capacity() / speed;
+                future = Future.value;
+                volume = Mathf.Abs(future - Present.value);
+                elapsed = 0f;
+            }
+
+            float deltaValue = Mathf.Min(speedFill * Time.deltaTime, volume);
+            deltaValue *= Mathf.Sign(future - Present.value);
+
+            Present.value += deltaValue;
+            volume = Mathf.Abs(future - Present.value);
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        Present.value = future;
+    }
+
 }

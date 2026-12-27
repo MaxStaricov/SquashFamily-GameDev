@@ -7,6 +7,7 @@ using System;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
+    private static bool firstPlay = true;
     public string[] losePhrases{get; private set;} = {
         "Откинулся",
         "Склеил ласты",
@@ -110,7 +111,7 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        if (RestartManager.Instance.firstPlay)
+        if (firstPlay)
         {
             startColor = startScreen.color;
             currentAlpha = startColor.a;
@@ -135,6 +136,15 @@ public class GameManager : MonoBehaviour
         {
             startScreen.gameObject.SetActive(false);
             startCamera.SetActive(false);
+            startText.SetActive(false);
+            Cursor.lockState = CursorLockMode.Locked;
+            isRunning = true;
+
+            if (loseScreen != null)
+            {
+                loseScreen.SetActive(false);
+            }
+
             foreach (var go in gameObjects)
             {
                 go.SetActive(true);
@@ -142,36 +152,48 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void StartGame()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        isRunning = true;
+        startText.SetActive(false);
+        StartCoroutine(Delay());
+    }
+    private void HandleNotRunningState()
+    {
+        if (Input.GetKeyUp(KeyCode.E))
+        {
+            StartGame();
+        }
+    }
+
+    private void DecreaseAlpha()
+    {
+        currentAlpha -= Time.deltaTime / fadeDuration;
+
+        if (currentAlpha <= 0f)
+        {
+            currentAlpha = 0f;
+        }
+    }
+
+    private void UpdateStartScreenColor()
+    {
+        startScreen.color = new Color(startColor.r, startColor.g, startColor.b, currentAlpha);
+    }
+
+    private void HandleRunningState()
+    {
+        DecreaseAlpha();
+        UpdateStartScreenColor();
+    }
+
     void Update()
     {
-        if (RestartManager.Instance.firstPlay)
-        {
-            if (!isRunning)
-            {
-                if (Input.GetKeyUp(KeyCode.E))
-                {
-                    Cursor.lockState = CursorLockMode.Locked;
-                    isRunning = true;
-                    startText.SetActive(false);
-                    StartCoroutine(Delay());
-                }
-            }
-            else
-            {
-                currentAlpha -= Time.deltaTime / fadeDuration;
+        if (!firstPlay) return;
 
-                if (currentAlpha <= 0f)
-                {
-                    currentAlpha = 0f;
-
-                }
-
-                startScreen.color = new Color(startColor.r, startColor.g, startColor.b, currentAlpha);
-            }
-        }
-        {
-
-        }
+        if (!isRunning) HandleNotRunningState();
+        else HandleRunningState();
     }
 
     IEnumerator Delay()
@@ -189,8 +211,8 @@ public class GameManager : MonoBehaviour
     private void Restart()
     {
         TimeManager.ResetTime();
+        firstPlay = false;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        // RestartManager.Instance.firstPlay = false;
         CockroachController.Reset();
     }
 
